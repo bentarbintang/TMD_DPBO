@@ -84,4 +84,11 @@ public class Bunker extends Entity {
     public String getSpriteKey() {
         return faction == Faction.ECO_WARRIOR ? "bunker_eco" : "bunker_destroyer";
     }
+
+    public void reset() {
+        this.spawnTimer = 0.0;
+        // Jika kamu punya variabel boolean untuk gantian spawn Pantai/Laut (misal: nextBeach),
+        // kamu juga bisa meresetnya di sini, contoh:
+        // this.nextBeach = true;
+    }
 }

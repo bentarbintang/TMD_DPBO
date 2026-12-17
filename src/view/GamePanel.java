@@ -95,6 +95,7 @@ public class GamePanel extends JPanel {
 
         JButton pauseBtn = PixelTheme.createButton("JEDA", PixelTheme.SAND_DARK, PixelTheme.GOLD, PixelTheme.INK_DARK);
         pauseBtn.setFont(PixelTheme.FONT_BODY_BOLD);
+        pauseBtn.setFocusable(false);
         pauseBtn.addActionListener(e -> presenter.onPauseToggle());
 
         rightRow.add(stateCol);

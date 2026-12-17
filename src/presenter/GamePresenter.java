@@ -255,6 +255,7 @@ public class GamePresenter implements GameContract.Presenter, Runnable, GameMode
 
     @Override
     public void onGameEnded(GameState finalState) {
+        running = false; // Hentikan loop thread dengan bersih
         persistSessionIfNeeded();
         SwingUtilities.invokeLater(() -> {
             view.refreshGameplay();

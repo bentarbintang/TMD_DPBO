@@ -31,7 +31,7 @@ public class GameModel {
     private final List<VisualEffect> effects = new ArrayList<>();
     private final Set<AchievementBadge> unlockedBadges = new LinkedHashSet<>();
 
-    private GameState gameState = GameState.MAIN_MENU;
+    private volatile GameState gameState = GameState.MAIN_MENU;
     private AchievementRecord currentPlayerRecord;
 
     private int sessionScore = 0;
@@ -82,6 +82,10 @@ public class GameModel {
         this.effects.clear();
         this.unlockedBadges.clear();
 
+        // Reset timer & progress bar kedua bunker
+        this.ecoBunker.reset();
+        this.destroyerBunker.reset();
+
         this.sessionScore = 0;
         this.destroyersDefeated = 0;
         this.beachTrashCleaned = 0;
@@ -110,6 +114,8 @@ public class GameModel {
         recalculateCleanliness();
         this.gameState = GameState.PLAYING;
     }
+
+    
 
     public synchronized void update(double dt) {
         if (gameState != GameState.PLAYING) {
@@ -557,11 +563,11 @@ public class GameModel {
         return statusIsWarning;
     }
 
-    public boolean isSessionSaved() {
+    public synchronized boolean isSessionSaved() {
         return sessionSaved;
     }
 
-    public void markSessionSaved() {
+    public synchronized void markSessionSaved() {
         this.sessionSaved = true;
     }
 
